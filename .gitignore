@@ -1,0 +1,32 @@
+# Virtual Environment Python
+venv/
+.venv/
+env/
+ENV/
+
+# Cache & Bytecode Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environment Variables & API Keys (PENTING: agar GROQ_API_KEY tidak bocor)
+.env
+.env.local
+.env.*
+
+# Vercel
+.vercel/
+
+# Editor / IDE (VS Code)
+.vscode/
+.idea/
+
+# OS Files (Windows / macOS)
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Log & Temp
+*.log
+*.tmp

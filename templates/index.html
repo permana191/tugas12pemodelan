@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProbLab — Diskrit & Kontinu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header Mobile -->
+    <div class="mobile-header">
+      <div class="brand">
+        <div class="brand-badge">P(x)</div>
+        <h1>ProbLab</h1>
+      </div>
+      <button id="btn-menu-toggle" class="menu-toggle" aria-label="Buka Menu">☰ Menu</button>
+    </div>
+
+    <!-- Sidebar Kiri (Sederhana & Light) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand desktop-brand">
+        <div class="brand-badge">P(x)</div>
+        <div>
+          <h1>ProbLab</h1>
+          <span>Diskrit &amp; Kontinu</span>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <div class="menu-label">DISKRIT</div>
+        <button class="nav-btn active" data-dist="binomial">Binomial</button>
+        <button class="nav-btn" data-dist="geometrik">Geometrik</button>
+        <button class="nav-btn" data-dist="hypergeometrik">Hypergeometrik</button>
+        <button class="nav-btn" data-dist="poisson">Poisson</button>
+      </div>
+
+      <div class="menu-group">
+        <div class="menu-label">KONTINU</div>
+        <button class="nav-btn" data-dist="uniform">Uniform</button>
+        <button class="nav-btn" data-dist="normal">Normal (Z)</button>
+        <button class="nav-btn" data-dist="gamma">Gamma</button>
+        <button class="nav-btn" data-dist="beta">Beta</button>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <span id="dist-category" class="pill">Diskrit</span>
+          <h2 id="dist-title">Distribusi Binomial</h2>
+        </div>
+      </header>
+
+      <!-- Input & Ringkasan Statistik -->
+      <section class="grid-top">
+        <div class="card">
+          <h3>Parameter Input</h3>
+          <form id="calc-form">
+            <div id="dynamic-inputs" class="inputs-grid"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Hitung</button>
+              <button type="button" id="btn-ai" class="btn-ai">Analisis AI</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card stats-card">
+          <h3>Hasil Statistik</h3>
+          <div class="kpi-grid">
+            <div class="kpi"><span>Mean (μ)</span><strong id="kpi-mean">-</strong></div>
+            <div class="kpi"><span>Varians (σ²)</span><strong id="kpi-var">-</strong></div>
+            <div class="kpi"><span>Std. Dev (σ)</span><strong id="kpi-std">-</strong></div>
+          </div>
+          <div id="prob-results" class="prob-list"></div>
+        </div>
+      </section>
+
+      <!-- Simulasi Visual & Step-by-Step BERDAMPINGAN -->
+      <section class="grid-side-by-side">
+        <div class="card">
+          <div class="section-head">
+            <h3>Simulasi Visual</h3>
+            <button id="btn-replay-stage" class="btn-sm">▶ Putar</button>
+          </div>
+          <div class="stage-viewport">
+            <div id="stage-formula" class="stage-formula"></div>
+            <canvas id="stageCanvas" width="840" height="300"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h3>Solusi Step-by-Step</h3>
+            <div class="anim-controls">
+              <button id="btn-play" class="btn-sm">▶ Putar</button>
+              <button id="btn-reset" class="btn-sm">↺ Ulang</button>
+            </div>
+          </div>
+          <div id="steps-container" class="steps-box"></div>
+        </div>
+      </section>
+
+      <!-- Grafik -->
+      <section class="charts-grid">
+        <div class="chart-card-light">
+          <h4>PMF / PDF Teoritis</h4>
+          <canvas id="primaryChart"></canvas>
+        </div>
+        <div class="chart-card-light">
+          <h4>CDF (Kumulatif)</h4>
+          <canvas id="cdfChart"></canvas>
+        </div>
+        <div class="chart-card-light chart-span-2">
+          <div class="section-head">
+            <h4>Simulasi Monte Carlo</h4>
+            <span id="sim-progress" class="sim-badge">Siap</span>
+          </div>
+          <canvas id="simChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Output AI -->
+      <section class="card">
+        <h3>Rangkuman &amp; Studi Kasus AI</h3>
+        <div id="ai-output" class="ai-output">
+          Klik <strong>Analisis AI</strong> untuk membuat rangkuman dan soal studi kasus.
+        </div>
+      </section>
+
+      <!-- Elemen tersembunyi agar app.js tidak error -->
+      <div id="formula-banner" style="display:none;"></div>
+      <p id="stage-caption" style="display:none;"></p>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
